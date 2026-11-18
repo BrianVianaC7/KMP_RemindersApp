@@ -1,15 +1,14 @@
 package org.bavc.kpm
 
-
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import org.bavc.kpm.navigation.presentation.AppNavGraph
+import org.bavc.kpm.theme.TobixTheme
 import androidx.compose.ui.tooling.preview.Preview
-import org.bavc.kpm.coins.presentation.CoinsScreen
-import org.bavc.kpm.theme.CoinRoutineTheme
 
 @Composable
 @Preview
 fun App() {
-    CoinRoutineTheme {
-        CoinsScreen()
+    TobixTheme {
+        AppNavGraph()
     }
 }

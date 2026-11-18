@@ -1,0 +1,41 @@
+package org.bavc.kpm.summarydetail.presentation.mapper
+
+import kotlin.math.abs
+import kotlin.math.roundToLong
+import kotlin.time.Instant
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import org.bavc.kpm.summarydetail.domain.model.SummaryDetailModel
+import org.bavc.kpm.summarydetail.domain.model.SummaryCoinModel
+import org.bavc.kpm.summarydetail.presentation.SummaryDetailUi
+import org.bavc.kpm.summarydetail.presentation.SummaryCoinUi
+
+fun SummaryDetailModel.toUi(): SummaryDetailUi {
+    val dateTime = Instant.fromEpochSeconds(createdAtEpochSeconds)
+        .toLocalDateTime(TimeZone.currentSystemDefault())
+    return SummaryDetailUi(
+        date = "${dateTime.day.toString().padStart(2, '0')}/${(dateTime.month.ordinal + 1).toString().padStart(2, '0')}/${dateTime.year}",
+        time = "${dateTime.hour.toString().padStart(2, '0')}:${dateTime.minute.toString().padStart(2, '0')}",
+        headline = headline,
+        commentary = commentary,
+        coins = coins.map { it.toUi() },
+    )
+}
+
+fun SummaryCoinModel.toUi(): SummaryCoinUi = SummaryCoinUi(
+    coinId = coinId,
+    name = name,
+    symbol = symbol,
+    change4h = change4h.toPercentage(),
+    change24h = change24h.toPercentage(),
+    is4hPositive = change4h >= 0,
+    is24hPositive = change24h >= 0,
+    commentary = commentary,
+    scenario = scenario,
+)
+
+private fun Double.toPercentage(): String {
+    val tenths = (this * 10).roundToLong()
+    val sign = if (tenths > 0) "+" else if (tenths < 0) "−" else ""
+    return "$sign${abs(tenths) / 10}.${abs(tenths) % 10}%"
+}

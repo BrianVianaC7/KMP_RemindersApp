@@ -10,11 +10,11 @@ data class CoinRoutineColorsPalette(
     val lossRed: Color = Color.Unspecified,
 )
 
-val ProfitGreenColor = Color(color = 0xFF32de84)
-val LossRedColor = Color(color = 0xFFD2122E)
+val ProfitGreenColor = Color(color = 0xFF287446)
+val LossRedColor = Color(color = 0xFFAA4B42)
 
-val DarkProfitGreenColor = Color(color = 0xFF32de84)
-val DarkLossRedColor = Color(color = 0xFFD2122E)
+val DarkProfitGreenColor = Color(color = 0xFFA9D5A0)
+val DarkLossRedColor = Color(color = 0xFFF1B1A6)
 
 val LightCoinRoutineColorsPalette = CoinRoutineColorsPalette(
     profitGreen = ProfitGreenColor,

@@ -1,6 +1,9 @@
 package org.bavc.kpm.di
 
 import org.bavc.kpm.coins.di.coinsModule
+import org.bavc.kpm.home.di.homeModule
+import org.bavc.kpm.summaries.di.summariesModule
+import org.bavc.kpm.summarydetail.di.summaryDetailModule
 import org.bavc.kpm.core.data.database.di.roomModule
 import org.bavc.kpm.core.data.network.di.networkModule
 import org.bavc.kpm.portfolio.di.portfolioModule
@@ -33,4 +36,8 @@ val sharedModule = module {
 
     // coins list
     includes(coinsModule)
+
+    includes(homeModule)
+    includes(summariesModule)
+    includes(summaryDetailModule)
 }

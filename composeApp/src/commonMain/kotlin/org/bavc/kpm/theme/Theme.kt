@@ -84,7 +84,7 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 @Composable
-internal fun CoinRoutineTheme(
+internal fun TobixTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
@@ -96,7 +96,16 @@ internal fun CoinRoutineTheme(
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
+            typography = tobixTypography(),
             content = content,
         )
     }
+}
+
+@Composable
+internal fun CoinRoutineTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    TobixTheme(darkTheme = darkTheme, content = content)
 }

@@ -7,7 +7,6 @@ data class PortfolioUiState(
     val cashBalance: String = "",
     val showBuyButton: Boolean = false,
     val isLoading: Boolean = false,
-    val error: StringResource? = null,
     val coins: List<UiPortfolioCoinItem> = emptyList(),
 )
 
@@ -20,3 +19,14 @@ data class UiPortfolioCoinItem(
     val performancePercentText: String,
     val isPositive: Boolean,
 )
+
+sealed interface PortfolioEvent {
+    data class OnCoinClick(val coinId: String) : PortfolioEvent
+    data object OnDiscoverCoinsClick : PortfolioEvent
+}
+
+sealed interface PortfolioEffect {
+    data class NavigateToCoinDetail(val coinId: String) : PortfolioEffect
+    data object NavigateToDiscoverCoins : PortfolioEffect
+    data class ShowError(val message: StringResource) : PortfolioEffect
+}

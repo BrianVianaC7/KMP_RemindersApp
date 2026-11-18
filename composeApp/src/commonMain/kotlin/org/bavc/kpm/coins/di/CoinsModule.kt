@@ -23,6 +23,6 @@ val coinsModule = module {
     singleOf(::GetCoinDetailsUseCase)
     singleOf(::GetCoinPriceHistoryUseCase)
 
-    viewModel { CoinsViewModel(get(), get()) }
+    viewModel { CoinsViewModel(get()) }
 
 }
