@@ -1,5 +1,6 @@
 package org.bavc.kpm.feature.mycoins
 
+import org.bavc.kpm.feature.coins.domain.model.CoinHistoryPeriod
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -128,7 +129,7 @@ class GetMyCoinsUseCaseTest {
             else Result.Success(CoinModel(coin(coinId), 123.0, 1.2))
         }
         override suspend fun getListOfCoins(): Result<List<CoinModel>, DataError.Remote> = error("Must fetch saved IDs")
-        override suspend fun getPriceHistory(coinId: String): Result<List<PriceModel>, DataError.Remote> = error("Not used")
+        override suspend fun getPriceHistory(coinId: String, period: CoinHistoryPeriod): Result<List<PriceModel>, DataError.Remote> = error("Not used")
     }
 
     companion object {

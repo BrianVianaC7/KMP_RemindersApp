@@ -120,7 +120,7 @@ fun SummaryDetailContent(
                 ) {
                     item(key = "heading") {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text(
+                            if (detail.isSample) Text(
                                 stringResource(Res.string.summaries_sample),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary,
@@ -132,7 +132,7 @@ fun SummaryDetailContent(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Text(
-                                stringResource(Res.string.summary_detail_period),
+                                stringResource(Res.string.summary_detail_period, detail.analysisPeriodHours),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

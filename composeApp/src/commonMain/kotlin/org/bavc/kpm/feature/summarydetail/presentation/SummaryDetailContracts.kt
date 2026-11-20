@@ -12,15 +12,18 @@ data class SummaryDetailUi(
     val headline: String,
     val commentary: String,
     val coins: List<SummaryCoinUi>,
+    val analysisPeriodHours: Int,
+    val isSample: Boolean,
 )
 
 data class SummaryCoinUi(
     val coinId: String,
     val name: String,
     val symbol: String,
-    val change4h: String,
+    val periodChange: String,
+    val analysisPeriodHours: Int,
     val change24h: String,
-    val is4hPositive: Boolean,
+    val isPeriodPositive: Boolean,
     val is24hPositive: Boolean,
     val commentary: String,
     val scenario: String,

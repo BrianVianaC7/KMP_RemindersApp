@@ -18,7 +18,7 @@ data class SummaryCoinEntity(
     val position: Int,
     val name: String,
     val symbol: String,
-    val change4h: Double,
+    val periodChange: Double,
     val change24h: Double,
     val commentary: String,
     val scenario: String,

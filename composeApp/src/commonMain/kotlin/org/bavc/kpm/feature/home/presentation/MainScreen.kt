@@ -34,6 +34,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun MainScreen(
     onOpenSummary: (String) -> Unit,
     onOpenCoin: (String) -> Unit,
+    onOpenReminderSettings: () -> Unit,
     homeViewModel: HomeViewModel = koinViewModel(),
 ) {
     val state by homeViewModel.state.collectAsStateWithLifecycle()
@@ -57,7 +58,7 @@ fun MainScreen(
         selectedAction = selectedAction,
         onEvent = homeViewModel::onEvent,
     ) { modifier ->
-        MainTabsNavGraph(navController = navController, modifier = modifier, onOpenSummary = onOpenSummary, onOpenCoin = onOpenCoin)
+        MainTabsNavGraph(navController = navController, modifier = modifier, onOpenSummary = onOpenSummary, onOpenCoin = onOpenCoin, onOpenReminderSettings = onOpenReminderSettings)
     }
 
     BackHandler(enabled = selectedAction != HomeMenuAction.MY_COINS) {

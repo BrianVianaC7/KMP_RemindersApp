@@ -8,6 +8,7 @@ data class CoinDetailUiState(
     val coin: CoinDetailUi? = null,
     val isFollowing: Boolean = false,
     val isFollowingReady: Boolean = false,
+    val hasFollowingError: Boolean = false,
     val isChangingFollow: Boolean = false,
     val isSummaryLoading: Boolean = true,
     val hasSummaryError: Boolean = false,

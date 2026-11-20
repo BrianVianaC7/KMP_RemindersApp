@@ -1,5 +1,6 @@
 package org.bavc.kpm.feature.coins
 
+import org.bavc.kpm.feature.coins.domain.model.CoinHistoryPeriod
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -26,7 +27,7 @@ class CoinHistoryRepositoryTest {
     }
 
     private class HistorySource : CoinsRemoteDataSource {
-        override suspend fun getPriceHistory(coinId: String): Result<CoinPriceHistoryResponse, DataError.Remote> = Result.Success(
+        override suspend fun getPriceHistory(coinId: String, period: CoinHistoryPeriod): Result<CoinPriceHistoryResponse, DataError.Remote> = Result.Success(
             CoinPriceHistoryResponse(CoinPriceHistory(listOf(
                 CoinPriceResponse(100.0, 3),
                 CoinPriceResponse(null, 2),

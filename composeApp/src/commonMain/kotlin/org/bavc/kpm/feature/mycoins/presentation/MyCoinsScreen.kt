@@ -11,6 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Settings
+import kmp.composeapp.generated.resources.reminder_settings_open
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
@@ -43,15 +48,17 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun MyCoinsScreen(
     onOpenCoin: (String) -> Unit,
+    onOpenReminderSettings: () -> Unit,
     myCoinsViewModel: MyCoinsViewModel = koinViewModel(),
 ) {
     val state by myCoinsViewModel.state.collectAsStateWithLifecycle()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
-    LaunchedEffect(myCoinsViewModel, lifecycle, onOpenCoin) {
+    LaunchedEffect(myCoinsViewModel, lifecycle, onOpenCoin, onOpenReminderSettings) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             myCoinsViewModel.effect.collect { effect ->
                 when (effect) {
+                    MyCoinsEffect.NavigateToReminderSettings -> onOpenReminderSettings()
                     is MyCoinsEffect.NavigateToCoinDetail -> onOpenCoin(effect.coinId)
                 }
             }
@@ -70,10 +77,16 @@ fun MyCoinsContent(state: MyCoinsUiState, onEvent: (MyCoinsEvent) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item(key = "header") {
-                TobixScreenHeader(
-                    title = stringResource(Res.string.home_title),
-                    subtitle = stringResource(Res.string.home_subtitle),
-                )
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                    TobixScreenHeader(
+                        title = stringResource(Res.string.home_title),
+                        subtitle = stringResource(Res.string.home_subtitle),
+                        modifier = Modifier.weight(1f),
+                    )
+                    IconButton(onClick = { onEvent(MyCoinsEvent.OnReminderSettingsClick) }) {
+                        Icon(Icons.Outlined.Settings, stringResource(Res.string.reminder_settings_open))
+                    }
+                }
             }
             item(key = "counter") {
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

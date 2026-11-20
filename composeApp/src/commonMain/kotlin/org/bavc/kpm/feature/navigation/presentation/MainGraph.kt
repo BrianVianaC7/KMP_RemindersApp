@@ -1,5 +1,7 @@
 package org.bavc.kpm.feature.navigation.presentation
 
+import org.bavc.kpm.feature.notifications.presentation.settings.ReminderSettingsScreen
+import org.bavc.kpm.feature.notifications.presentation.reminder.ReminderPreviewScreen
 import org.bavc.kpm.feature.coindetail.presentation.CoinDetailScreen
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -14,6 +16,7 @@ fun NavGraphBuilder.mainGraph(navController: NavHostController) {
     navigation<AppRoute.MainGraph>(startDestination = AppRoute.Main) {
         composable<AppRoute.Main> {
             MainScreen(
+                onOpenReminderSettings = { navController.navigate(AppRoute.ReminderSettings) { launchSingleTop = true } },
                 onOpenSummary = { summaryId ->
                     navController.navigate(AppRoute.SummaryDetail(summaryId)) { launchSingleTop = true }
                 },
@@ -21,6 +24,15 @@ fun NavGraphBuilder.mainGraph(navController: NavHostController) {
                     navController.navigate(AppRoute.CoinDetail(coinId)) { launchSingleTop = true }
                 },
             )
+        }
+        composable<AppRoute.ReminderSettings> {
+            ReminderSettingsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenPreview = { navController.navigate(AppRoute.ReminderPreview) { launchSingleTop = true } },
+            )
+        }
+        composable<AppRoute.ReminderPreview> {
+            ReminderPreviewScreen(onClose = { navController.popBackStack() })
         }
         composable<AppRoute.CoinDetail> { entry ->
             CoinDetailScreen(

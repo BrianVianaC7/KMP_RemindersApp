@@ -35,7 +35,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kmp.composeapp.generated.resources.Res
 import kmp.composeapp.generated.resources.summaries_title
 import kmp.composeapp.generated.resources.summaries_subtitle
-import kmp.composeapp.generated.resources.summaries_sample
+import kmp.composeapp.generated.resources.summaries_saved
 import kmp.composeapp.generated.resources.summaries_previous
 import org.bavc.kpm.core.presentation.component.TobixScreenHeader
 import org.bavc.kpm.feature.summaries.presentation.component.SummaryCard
@@ -102,7 +102,7 @@ fun SummariesContent(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = stringResource(Res.string.summaries_sample),
+                            text = stringResource(Res.string.summaries_saved),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f),

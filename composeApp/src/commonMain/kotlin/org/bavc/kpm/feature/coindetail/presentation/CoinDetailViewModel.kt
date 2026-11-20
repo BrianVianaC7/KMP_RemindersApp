@@ -22,6 +22,7 @@ import org.bavc.kpm.feature.coindetail.presentation.mapper.toUi
 import org.bavc.kpm.feature.coindetail.presentation.mapper.toDomain
 import org.bavc.kpm.core.common.result.Result
 import org.bavc.kpm.core.util.toUiText
+import org.bavc.kpm.core.domain.error.DataError
 
 class CoinDetailViewModel(
     private val coinId: String,
@@ -46,7 +47,9 @@ class CoinDetailViewModel(
                 CoinDetailEvent.OnRetryClick -> {
                     if (!state.value.isLoading) loadCoin()
                 }
-                CoinDetailEvent.OnFollowClick -> changeFollowing()
+                CoinDetailEvent.OnFollowClick -> {
+                    if (state.value.hasFollowingError) observeFollowing() else changeFollowing()
+                }
                 CoinDetailEvent.OnSummaryClick -> {
                     state.value.latestSummary?.let {
                         _effect.send(CoinDetailEffect.NavigateToSummary(it.summaryId))
@@ -59,17 +62,27 @@ class CoinDetailViewModel(
     private fun loadCoin() {
         reduce { it.copy(isLoading = true, error = null) }
         viewModelScope.launch {
-            when (val result = useCases.getCoinDetailsUseCase(coinId)) {
-                is Result.Success -> reduce { it.copy(isLoading = false, coin = result.data.toUi()) }
-                is Result.Error -> reduce { it.copy(isLoading = false, error = result.error.toUiText()) }
+            try {
+                when (val result = useCases.getCoinDetailsUseCase(coinId)) {
+                    is Result.Success -> reduce { it.copy(isLoading = false, coin = result.data.toUi()) }
+                    is Result.Error -> reduce { it.copy(isLoading = false, error = result.error.toUiText()) }
+                }
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (_: Exception) {
+                reduce { it.copy(isLoading = false, error = DataError.Remote.UNKNOWN.toUiText()) }
             }
         }
     }
 
     private fun observeFollowing() {
+        reduce { it.copy(hasFollowingError = false, isFollowingReady = false) }
         useCases.isFollowingCoinUseCase(coinId)
-            .onEach { following -> reduce { it.copy(isFollowing = following, isFollowingReady = true) } }
-            .catch { _effect.send(CoinDetailEffect.ShowMessage(Res.string.coin_detail_follow_error)) }
+            .onEach { following -> reduce { it.copy(isFollowing = following, isFollowingReady = true, hasFollowingError = false) } }
+            .catch {
+                reduce { it.copy(isFollowingReady = false, hasFollowingError = true) }
+                _effect.send(CoinDetailEffect.ShowMessage(Res.string.coin_detail_follow_error))
+            }
             .launchIn(viewModelScope)
     }
 

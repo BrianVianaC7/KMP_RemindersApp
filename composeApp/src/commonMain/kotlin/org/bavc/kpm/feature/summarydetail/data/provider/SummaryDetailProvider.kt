@@ -41,22 +41,22 @@ object SummaryDetailProvider {
             Triple("HIVsRcGKkPFtW", "Tether", "USDT"),
             Triple("a91GCGd_u96cF", "Dogecoin", "DOGE"),
         )
-        return changes.mapIndexed { index, (change4h, change24h) ->
+        return changes.mapIndexed { index, (periodChange, change24h) ->
             SummaryCoinModel(
                 coinId = identities[index].first,
                 name = identities[index].second,
                 symbol = identities[index].third,
-                change4h = change4h,
+                periodChange = periodChange,
                 change24h = change24h,
                 commentary = when {
-                    kotlin.math.abs(change4h) < 0.5 -> "El movimiento de las últimas cuatro horas fue moderado. Todavía no hay una dirección reciente clara, y el resultado del día aporta el contexto más amplio."
-                    change4h > 0 && change24h < 0 -> "Se recuperó en las últimas cuatro horas, aunque sigue por debajo del precio de hace un día. El repunte reciente todavía no confirma una reversión."
-                    change4h < 0 && change24h > 0 -> "Retrocedió en las últimas cuatro horas, pero conserva una ganancia en el balance diario. Podría tratarse de una pausa dentro del avance."
+                    kotlin.math.abs(periodChange) < 0.5 -> "El movimiento de las últimas cuatro horas fue moderado. Todavía no hay una dirección reciente clara, y el resultado del día aporta el contexto más amplio."
+                    periodChange > 0 && change24h < 0 -> "Se recuperó en las últimas cuatro horas, aunque sigue por debajo del precio de hace un día. El repunte reciente todavía no confirma una reversión."
+                    periodChange < 0 && change24h > 0 -> "Retrocedió en las últimas cuatro horas, pero conserva una ganancia en el balance diario. Podría tratarse de una pausa dentro del avance."
                     else -> "Las últimas cuatro horas y el balance diario apuntan en la misma dirección. Eso describe el movimiento observado, sin asegurar que continúe."
                 },
                 scenario = when {
-                    kotlin.math.abs(change4h) < 0.5 -> "Podría mantenerse cerca de los niveles actuales. Un movimiento más amplio cambiaría este escenario."
-                    change4h > 0 -> "Si continúa el impulso reciente, podría avanzar más; si pierde fuerza, podría devolver parte de la recuperación."
+                    kotlin.math.abs(periodChange) < 0.5 -> "Podría mantenerse cerca de los niveles actuales. Un movimiento más amplio cambiaría este escenario."
+                    periodChange > 0 -> "Si continúa el impulso reciente, podría avanzar más; si pierde fuerza, podría devolver parte de la recuperación."
                     else -> "Si persiste la presión reciente, podría seguir retrocediendo; también podría estabilizarse y recuperar parte de la caída."
                 },
             )

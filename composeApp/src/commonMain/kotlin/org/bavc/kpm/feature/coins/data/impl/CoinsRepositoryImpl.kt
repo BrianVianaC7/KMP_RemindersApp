@@ -1,5 +1,6 @@
 package org.bavc.kpm.feature.coins.data.impl
 
+import org.bavc.kpm.feature.coins.domain.model.CoinHistoryPeriod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,8 +38,8 @@ class CoinsRepositoryImpl(
         }
     }
 
-    override suspend fun getPriceHistory(coinId: String): Result<List<PriceModel>, DataError.Remote> {
-        return apiClient.getPriceHistory(coinId).map { response ->
+    override suspend fun getPriceHistory(coinId: String, period: CoinHistoryPeriod): Result<List<PriceModel>, DataError.Remote> {
+        return apiClient.getPriceHistory(coinId, period).map { response ->
             response.data.history
                 .filter { it.price?.let { price -> price.isFinite() && price > 0 } == true }
                 .sortedBy { it.timestamp }

@@ -1,6 +1,7 @@
 package org.bavc.kpm.feature.coins.data.remote.api
 
 
+import org.bavc.kpm.feature.coins.domain.model.CoinHistoryPeriod
 import io.ktor.client.HttpClient
 import io.ktor.http.HttpHeaders
 import io.ktor.client.request.header
@@ -28,9 +29,12 @@ class KtorCoinsRemoteDataSourceImpl(
         }
     }
 
-    override suspend fun getPriceHistory(coinId: String): Result<CoinPriceHistoryResponse, DataError.Remote> {
+    override suspend fun getPriceHistory(coinId: String, period: CoinHistoryPeriod): Result<CoinPriceHistoryResponse, DataError.Remote> {
         return safeCall {
-            httpClient.get("$BASE_URL/coin/$coinId/history") { parameter("timePeriod", "24h") }
+            httpClient.get("$BASE_URL/coin/$coinId/history") {
+                parameter("timePeriod", period.value)
+                header(HttpHeaders.CacheControl, "no-cache")
+            }
         }
     }
 

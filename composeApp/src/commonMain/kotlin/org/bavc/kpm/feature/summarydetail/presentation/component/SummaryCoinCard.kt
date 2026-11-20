@@ -21,7 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.summary_detail_4h
+import kmp.composeapp.generated.resources.summary_detail_recent
 import kmp.composeapp.generated.resources.summary_detail_24h
 import kmp.composeapp.generated.resources.summary_detail_scenario
 import org.bavc.kpm.feature.summarydetail.presentation.SummaryCoinUi
@@ -46,9 +46,9 @@ internal fun SummaryCoinCard(coin: SummaryCoinUi) {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 MovementValue(
-                    label = stringResource(Res.string.summary_detail_4h),
-                    value = coin.change4h,
-                    positive = coin.is4hPositive,
+                    label = stringResource(Res.string.summary_detail_recent, coin.analysisPeriodHours),
+                    value = coin.periodChange,
+                    positive = coin.isPeriodPositive,
                     modifier = Modifier.weight(1f),
                 )
                 MovementValue(

@@ -1,9 +1,12 @@
 package org.bavc.kpm.di
 
+import org.bavc.kpm.feature.analysis.di.analysisModule
+import org.bavc.kpm.feature.splash.di.splashModule
 import org.bavc.kpm.feature.coins.di.coinsModule
 import org.bavc.kpm.feature.coindetail.di.coinDetailModule
 import org.bavc.kpm.feature.followedcoins.di.followedCoinsModule
 import org.bavc.kpm.feature.home.di.homeModule
+import org.bavc.kpm.feature.notifications.di.notificationsModule
 import org.bavc.kpm.feature.mycoins.di.myCoinsModule
 import org.bavc.kpm.feature.summaries.di.summariesModule
 import org.bavc.kpm.feature.summarydetail.di.summaryDetailModule
@@ -31,6 +34,7 @@ val sharedModule = module {
 
     // core
     includes(networkModule)
+    includes(analysisModule)
 
     // portfolio
     includes(roomModule)
@@ -43,7 +47,9 @@ val sharedModule = module {
     includes(followedCoinsModule)
 
     // Home
+    includes(splashModule)
     includes(homeModule)
+    includes(notificationsModule)
     includes(myCoinsModule)
 
     // summary

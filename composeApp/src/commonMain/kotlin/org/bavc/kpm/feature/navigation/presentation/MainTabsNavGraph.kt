@@ -24,6 +24,7 @@ fun MainTabsNavGraph(
     navController: NavHostController,
     onOpenSummary: (String) -> Unit,
     onOpenCoin: (String) -> Unit,
+    onOpenReminderSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     NavHost(
@@ -35,12 +36,12 @@ fun MainTabsNavGraph(
         popEnterTransition = { fadeIn(tween(180)) },
         popExitTransition = { fadeOut(tween(120)) },
     ) {
-        mainTabsGraph(onOpenSummary, onOpenCoin)
+        mainTabsGraph(onOpenSummary, onOpenCoin, onOpenReminderSettings)
     }
 }
 
-fun NavGraphBuilder.mainTabsGraph(onOpenSummary: (String) -> Unit, onOpenCoin: (String) -> Unit) {
-    composable<MainTabRoute.MyCoins> { MyCoinsScreen(onOpenCoin = onOpenCoin) }
+fun NavGraphBuilder.mainTabsGraph(onOpenSummary: (String) -> Unit, onOpenCoin: (String) -> Unit, onOpenReminderSettings: () -> Unit) {
+    composable<MainTabRoute.MyCoins> { MyCoinsScreen(onOpenCoin = onOpenCoin, onOpenReminderSettings = onOpenReminderSettings) }
     composable<MainTabRoute.Explore> { CoinsScreen(onOpenCoin = onOpenCoin) }
     composable<MainTabRoute.Summaries> { SummariesScreen(onOpenSummary = onOpenSummary) }
 }

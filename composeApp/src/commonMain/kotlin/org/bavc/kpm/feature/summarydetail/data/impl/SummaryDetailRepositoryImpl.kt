@@ -2,15 +2,13 @@ package org.bavc.kpm.feature.summarydetail.data.impl
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.first
 import org.bavc.kpm.feature.summarydetail.data.local.source.SummaryDetailLocalDataSource
 import org.bavc.kpm.feature.summarydetail.data.mapper.toDomain
-import org.bavc.kpm.feature.summarydetail.data.mapper.toDatabase
-import org.bavc.kpm.feature.summarydetail.data.provider.SummaryDetailProvider
 import org.bavc.kpm.feature.summarydetail.domain.model.SummaryDetailModel
 import org.bavc.kpm.feature.summarydetail.domain.repository.SummaryDetailRepository
 
 class SummaryDetailRepositoryImpl(
-    private val provider: SummaryDetailProvider,
     private val localDataSource: SummaryDetailLocalDataSource,
 ) : SummaryDetailRepository {
     override fun getSummaryDetail(summaryId: String): Flow<SummaryDetailModel?> =
@@ -20,11 +18,6 @@ class SummaryDetailRepositoryImpl(
         localDataSource.getLatestForCoin(coinId).map { it?.toDomain() }
 
     override suspend fun refreshSummaryDetail(summaryId: String) {
-        provider.getSummaryDetail(summaryId)?.let { detail ->
-            localDataSource.insert(
-                detail.toDatabase(),
-                detail.coins.mapIndexed { index, coin -> coin.toDatabase(detail.summaryId, index) },
-            )
-        }
+        localDataSource.getSummaryDetail(summaryId).first()
     }
 }

@@ -1,5 +1,6 @@
 package org.bavc.kpm.feature.coins.domain.repository
 
+import org.bavc.kpm.feature.coins.domain.model.CoinHistoryPeriod
 import kotlinx.coroutines.flow.Flow
 import org.bavc.kpm.feature.coins.domain.model.CoinModel
 import org.bavc.kpm.feature.coins.domain.model.PriceModel
@@ -14,6 +15,6 @@ interface CoinsRepository {
 
     suspend fun getCoinById(coinId: String): Result<CoinModel, DataError.Remote>
 
-    suspend fun getPriceHistory(coinId: String): Result<List<PriceModel>, DataError.Remote>
+    suspend fun getPriceHistory(coinId: String, period: CoinHistoryPeriod = CoinHistoryPeriod.DAY): Result<List<PriceModel>, DataError.Remote>
 
 }

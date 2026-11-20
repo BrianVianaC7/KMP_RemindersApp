@@ -19,9 +19,11 @@ data class MyCoinUi(
 
 sealed interface MyCoinsEvent {
     data class OnCoinClick(val coinId: String) : MyCoinsEvent
+    data object OnReminderSettingsClick : MyCoinsEvent
     data object OnRetryClick : MyCoinsEvent
 }
 
 sealed interface MyCoinsEffect {
+    data object NavigateToReminderSettings : MyCoinsEffect
     data class NavigateToCoinDetail(val coinId: String) : MyCoinsEffect
 }

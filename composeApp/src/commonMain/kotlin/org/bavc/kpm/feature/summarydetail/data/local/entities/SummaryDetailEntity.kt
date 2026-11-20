@@ -1,5 +1,6 @@
 package org.bavc.kpm.feature.summarydetail.data.local.entities
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -9,4 +10,5 @@ data class SummaryDetailEntity(
     val createdAtEpochSeconds: Long,
     val headline: String,
     val commentary: String,
+    @ColumnInfo(defaultValue = "4") val analysisPeriodHours: Int = 4,
 )

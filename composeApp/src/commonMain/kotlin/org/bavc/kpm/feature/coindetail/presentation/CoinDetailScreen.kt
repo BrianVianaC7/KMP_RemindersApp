@@ -112,7 +112,7 @@ fun CoinDetailContent(
                     ) {
                         Button(
                             onClick = { onEvent(CoinDetailEvent.OnFollowClick) },
-                            enabled = state.isFollowingReady && !state.isChangingFollow,
+                            enabled = (state.isFollowingReady || state.hasFollowingError) && !state.isChangingFollow,
                             modifier = Modifier.fillMaxWidth(),
                             contentPadding = PaddingValues(16.dp),
                         ) {
@@ -122,6 +122,7 @@ fun CoinDetailContent(
                             )
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(when {
+                                state.hasFollowingError -> Res.string.coin_detail_retry
                                 state.isChangingFollow -> Res.string.coin_detail_saving
                                 state.isFollowing -> Res.string.coin_detail_unfollow
                                 else -> Res.string.coin_detail_follow

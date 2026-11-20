@@ -1,5 +1,6 @@
 package org.bavc.kpm.core.data.database
 
+import org.bavc.kpm.core.data.database.migration.AnalysisPeriodMigration
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
@@ -15,7 +16,7 @@ fun getPortfolioDatabase(
     builder: RoomDatabase.Builder<PortfolioDatabase>
 ): PortfolioDatabase {
     return builder
-        //.addMigrations(MIGRATIONS)
+        .addMigrations(AnalysisPeriodMigration)
         //.fallbackToDestructiveMigrationOnDowngrade()
         .setDriver(BundledSQLiteDriver())
         .setQueryCoroutineContext(Dispatchers.IO)

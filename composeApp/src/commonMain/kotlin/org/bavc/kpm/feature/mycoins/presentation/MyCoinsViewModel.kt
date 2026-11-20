@@ -36,6 +36,7 @@ class MyCoinsViewModel(
         viewModelScope.launch {
             when (event) {
                 is MyCoinsEvent.OnCoinClick -> _effect.send(MyCoinsEffect.NavigateToCoinDetail(event.coinId))
+                MyCoinsEvent.OnReminderSettingsClick -> _effect.send(MyCoinsEffect.NavigateToReminderSettings)
                 MyCoinsEvent.OnRetryClick -> {
                     if (!state.value.isRefreshing) observeMyCoins()
                 }

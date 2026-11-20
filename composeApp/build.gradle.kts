@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -9,6 +10,30 @@ plugins {
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.room)
     alias(libs.plugins.ksp)
+}
+
+val geminiConfigDirectory = layout.buildDirectory.dir("generated/geminiConfig/kotlin")
+val generateGeminiConfig by tasks.registering {
+    val outputDirectory = geminiConfigDirectory
+    val localConfigFile = rootProject.layout.projectDirectory.file("local.properties")
+    val environmentKey = providers.environmentVariable("GEMINI_API_KEY")
+    outputs.dir(geminiConfigDirectory)
+    outputs.upToDateWhen { false }
+    doLast {
+        val properties = Properties()
+        if (localConfigFile.asFile.exists()) localConfigFile.asFile.inputStream().use(properties::load)
+        val apiKey = (environmentKey.orNull ?: properties.getProperty("GEMINI_API_KEY", "")).trim()
+        val encodedKey = apiKey.map { "\\u" + it.code.toString(16).padStart(4, '0') }.joinToString("")
+        val output = outputDirectory.get().file("org/bavc/kpm/core/data/config/GeminiConfig.kt").asFile
+        output.parentFile.mkdirs()
+        output.writeText("package org.bavc.kpm.core.data.config\n\ninternal object GeminiConfig { val apiKey: String = \"$encodedKey\" }\n")
+    }
+}
+
+tasks.configureEach {
+    if (name.startsWith("compile") && name.contains("Kotlin") || name.startsWith("ksp")) {
+        dependsOn(generateGeminiConfig)
+    }
 }
 
 kotlin {
@@ -29,6 +54,7 @@ kotlin {
     }
     
     sourceSets {
+        commonMain { kotlin.srcDir(geminiConfigDirectory) }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
@@ -36,6 +62,8 @@ kotlin {
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
             implementation(libs.biometric)
+            implementation(libs.androidx.work)
+            implementation(libs.androidx.core.ktx)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -68,6 +96,9 @@ kotlin {
 
             implementation(libs.kotlin.date.time)
             implementation(libs.kotlinx.serialization.json)
+        }
+        androidUnitTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
