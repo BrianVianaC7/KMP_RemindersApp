@@ -6,9 +6,13 @@
 
 [English](README.md) | **Español**
 
+Este proyecto comenzó con el objetivo de aprender Kotlin Multiplatform, utilizando [este curso de Udemy](https://www.udemy.com/share/10cYNP3@kmMu6MtneiRahbs6G2l9KQVdWBYhuwuya2g-91qU3t2WfPy0EE2rUodJIw05hU6aUg==/) como guía inicial. A partir de esa base, desarrollé Tobix como una aplicación propia, enfocada en seguir monedas, generar resúmenes con IA y entregar reminders nativos en Android e iOS.
+
 Aplicación de seguimiento de criptomonedas para **Android e iOS**, construida con Kotlin Multiplatform y Compose Multiplatform. Permite seguir hasta cinco monedas, consultar sus movimientos y recibir un reminder cuando un nuevo resumen de Tobix está listo.
 
 Proyecto de práctica, sin registro de usuario ni backend propio. Los datos de mercado se obtienen de CoinRanking y los comentarios del análisis se generan con Gemini.
+
+<!-- Pega aquí, en su propia línea, la URL del video alojado en GitHub. -->
 
 ## Funcionalidades
 
@@ -36,8 +40,9 @@ Android ejecuta el ciclo con WorkManager. iOS utiliza BackgroundTasks y presenta
 
 ## Tecnologías y arquitectura
 
+- **Arquitectura:** Clean Architecture organizada por features, con Domain independiente de las implementaciones de Presentation y Data.
 - **UI compartida:** Compose Multiplatform, Material 3 y tema claro/oscuro.
-- **Presentación:** ViewModel, estado observable, eventos y side effects con Channels y Flows.
+- **Presentación:** MVVM + MVI en toda la app: los ViewModels exponen `UiState`, reciben eventos y emiten side effects mediante Channels y Flows, manteniendo un flujo unidireccional de datos.
 - **Navegación:** grafos de Navigation Compose con rutas tipadas.
 - **Inyección:** Koin, con módulos por feature y por plataforma.
 - **Red:** Ktor y Kotlin Serialization; clientes independientes para CoinRanking y Gemini.
@@ -92,7 +97,7 @@ La interfaz compartida y los textos nativos de la alarma de iOS están disponibl
 - `composeResources/values-es/strings.xml`: español.
 - `iosApp/iosApp/en.lproj` y `es.lproj`: botones nativos, intents y descripción del permiso de alarmas.
 
-Los comentarios de Gemini siguen generándose en español y se guardan en ese idioma. Cambiar el idioma del dispositivo traduce la interfaz, pero no traduce los resúmenes almacenados ni los mocks. El formato de fecha del resumen continúa siendo día/mes/año.
+Los nuevos análisis de Gemini se generan en español si el idioma de la app es español y en inglés en los demás casos. La respuesta se guarda directamente en Room, sin otra petición de traducción. Cambiar el idioma del dispositivo traduce la interfaz, pero no traduce los resúmenes anteriores ni los mocks. El formato de fecha del resumen continúa siendo día/mes/año.
 
 ## Configuración local
 

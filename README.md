@@ -6,9 +6,13 @@
 
 **English** | [Español](README.es.md)
 
+This project started with the goal of learning Kotlin Multiplatform, using [this Udemy course](https://www.udemy.com/share/10cYNP3@kmMu6MtneiRahbs6G2l9KQVdWBYhuwuya2g-91qU3t2WfPy0EE2rUodJIw05hU6aUg==/) as an initial guide. From that foundation, I developed Tobix into my own application, focused on following coins, generating AI summaries, and delivering native reminders on Android and iOS.
+
 A cryptocurrency tracking app for **Android and iOS**, built with Kotlin Multiplatform and Compose Multiplatform. Follow up to five coins, check their movements, and receive a reminder when a new Tobix summary is ready.
 
 A practice project with no sign-in or custom backend. Market data comes from CoinRanking, and analysis commentary is generated with Gemini.
+
+<!-- Paste the GitHub-hosted demo video URL on its own line here. -->
 
 ## Features
 
@@ -36,8 +40,9 @@ Android runs the cycle with WorkManager. iOS uses BackgroundTasks and presents a
 
 ## Technologies and architecture
 
+- **Architecture:** Clean Architecture, organized by feature, with domain independent of presentation and data implementations.
 - **Shared UI:** Compose Multiplatform, Material 3, and light/dark themes.
-- **Presentation:** ViewModels, observable state, events, and side effects using Channels and Flows.
+- **Presentation:** MVVM + MVI across the app: ViewModels expose `UiState`, receive events, and emit side effects through Channels and Flows, keeping a unidirectional data flow.
 - **Navigation:** Navigation Compose graphs with typed routes.
 - **Dependency injection:** Koin modules for each feature and platform.
 - **Networking:** Ktor and Kotlin Serialization, with independent CoinRanking and Gemini clients.
@@ -92,7 +97,7 @@ The shared interface and native iOS alarm text support English and Spanish. The 
 - `composeResources/values-es/strings.xml`: Spanish strings.
 - `iosApp/iosApp/en.lproj` and `es.lproj`: native buttons, intents, and alarm permission descriptions.
 
-Gemini commentary is currently generated and stored in Spanish. Changing the device language translates the interface, but does not translate saved summaries or mock data. Summary dates still use day/month/year formatting.
+New Gemini analyses are generated in Spanish when the app language is Spanish, or English otherwise. The response is stored directly in Room without an extra translation request. Changing the device language translates the interface, but does not translate previously saved summaries or mock data. Summary dates still use day/month/year formatting.
 
 ## Local setup
 

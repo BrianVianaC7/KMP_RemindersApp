@@ -7,6 +7,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.bavc.kpm.core.data.config.GeminiConfig
+import org.bavc.kpm.core.data.locale.getAppLanguageTag
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.encodeToString
 import org.bavc.kpm.core.common.result.Result
@@ -23,7 +24,7 @@ class KtorGeminiRemoteDataSourceImpl(private val httpClient: HttpClient) : Gemin
         return when (val response = safeCall<GeminiResponse> {
             httpClient.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent") {
                 setBody(GeminiRequest(listOf(GeminiContent(listOf(GeminiPart(
-                    text = AnalysisPromptProvider.instructions + "\nDatos:\n" + json.encodeToString(coins),
+                    text = AnalysisPromptProvider.instructions(getAppLanguageTag()) + "\nData:\n" + json.encodeToString(coins),
                 ))))))
             }
         }) {
