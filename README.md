@@ -14,6 +14,14 @@ A practice project with no sign-in or custom backend. Market data comes from Coi
 
 <!-- Paste the GitHub-hosted demo video URL on its own line here. -->
 
+
+https://github.com/user-attachments/assets/294818c6-3f20-4bdf-be27-e9707a05ce6a
+
+
+
+
+
+
 ## Features
 
 | Screen | What you can do |
