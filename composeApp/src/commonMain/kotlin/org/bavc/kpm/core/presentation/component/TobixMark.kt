@@ -5,19 +5,25 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 
 @Composable
 fun TobixMark(modifier: Modifier = Modifier) {
     val color = MaterialTheme.colorScheme.primary
     Canvas(modifier) {
+        // Match the launcher outline and keep its rounded stroke inside the drawing bounds.
+        val strokeWidth = size.minDimension * 3.5f / 57.5f
+        val side = size.minDimension - strokeWidth
+        val left = (size.width - side) / 2
+        val top = (size.height - side) / 2
         val star = Path().apply {
-            moveTo(size.width / 2, 0f)
-            quadraticTo(size.width * .57f, size.height * .43f, size.width, size.height / 2)
-            quadraticTo(size.width * .57f, size.height * .57f, size.width / 2, size.height)
-            quadraticTo(size.width * .43f, size.height * .57f, 0f, size.height / 2)
-            quadraticTo(size.width * .43f, size.height * .43f, size.width / 2, 0f)
-            close()
+            moveTo(left, top + side / 2)
+            quadraticTo(left + side * .43f, top + side * .43f, left + side / 2, top)
+            quadraticTo(left + side * .57f, top + side * .43f, left + side, top + side / 2)
+            quadraticTo(left + side * .57f, top + side * .57f, left + side / 2, top + side)
         }
-        drawPath(star, color)
+        drawPath(star, color, style = Stroke(width = strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
     }
 }

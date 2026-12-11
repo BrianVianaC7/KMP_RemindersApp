@@ -14,9 +14,9 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.coin_detail_follow_error
-import kmp.composeapp.generated.resources.coin_detail_follow_limit
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.coin_detail_follow_error
+import org.bavc.kpm.resources.coin_detail_follow_limit
 import org.bavc.kpm.feature.coindetail.domain.usecase.CoinDetailUseCases
 import org.bavc.kpm.feature.coindetail.presentation.mapper.toUi
 import org.bavc.kpm.feature.coindetail.presentation.mapper.toDomain

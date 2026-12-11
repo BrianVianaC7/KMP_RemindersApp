@@ -1,4 +1,4 @@
-rootProject.name = "KMP"
+rootProject.name = "Tobix"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

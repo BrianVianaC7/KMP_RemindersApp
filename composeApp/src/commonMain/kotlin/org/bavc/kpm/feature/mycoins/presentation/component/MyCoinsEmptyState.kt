@@ -17,9 +17,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.my_coins_empty_description
-import kmp.composeapp.generated.resources.my_coins_empty_title
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.my_coins_empty_description
+import org.bavc.kpm.resources.my_coins_empty_title
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

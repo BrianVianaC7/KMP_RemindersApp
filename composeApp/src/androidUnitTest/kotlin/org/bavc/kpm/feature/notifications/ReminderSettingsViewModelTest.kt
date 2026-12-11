@@ -6,7 +6,6 @@ import kotlin.test.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.*
 import org.bavc.kpm.feature.notifications.domain.model.*
@@ -17,16 +16,6 @@ import org.bavc.kpm.feature.notifications.presentation.settings.*
 class ReminderSettingsViewModelTest {
     @BeforeTest fun setUp() = Dispatchers.setMain(StandardTestDispatcher())
     @AfterTest fun tearDown() = Dispatchers.resetMain()
-
-    @Test fun previewDoesNotChangeTheSavedSettings() = runTest {
-        val repository = FakeRepository()
-        val viewModel = repository.viewModel()
-        advanceUntilIdle()
-        viewModel.onEvent(ReminderSettingsEvent.OnPreviewClick)
-        advanceUntilIdle()
-        assertEquals(ReminderSettingsEffect.OpenPreview, viewModel.effect.first())
-        assertEquals(0, repository.updates)
-    }
 
     @Test fun frequencyAndEnabledChangesFollowThePersistedState() = runTest {
         val repository = FakeRepository()

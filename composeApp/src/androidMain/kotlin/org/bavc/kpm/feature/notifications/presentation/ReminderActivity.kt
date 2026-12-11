@@ -10,7 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import org.bavc.kpm.MainActivity
 import org.bavc.kpm.feature.notifications.data.platform.AndroidNotificationsPlatformDataSource
 import org.bavc.kpm.feature.notifications.presentation.reminder.ReminderScreen
-import org.bavc.kpm.theme.TobixTheme
+import org.bavc.kpm.core.presentation.theme.TobixTheme
 
 class ReminderActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

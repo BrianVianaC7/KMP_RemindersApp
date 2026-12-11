@@ -15,7 +15,6 @@ data class ReminderSettingsUiState(
 
 sealed interface ReminderSettingsEvent {
     data object OnBackClick : ReminderSettingsEvent
-    data object OnPreviewClick : ReminderSettingsEvent
     data object OnAppResumed : ReminderSettingsEvent
     data object OnOpenSettingsClick : ReminderSettingsEvent
     data class OnEnabledChange(val enabled: Boolean) : ReminderSettingsEvent
@@ -24,6 +23,5 @@ sealed interface ReminderSettingsEvent {
 
 sealed interface ReminderSettingsEffect {
     data object Back : ReminderSettingsEffect
-    data object OpenPreview : ReminderSettingsEffect
     data object OpenPermissionSettings : ReminderSettingsEffect
 }

@@ -22,11 +22,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.my_coins_loading_price
-import kmp.composeapp.generated.resources.my_coins_price_unavailable
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.my_coins_loading_price
+import org.bavc.kpm.resources.my_coins_price_unavailable
 import org.bavc.kpm.feature.mycoins.presentation.MyCoinUi
-import org.bavc.kpm.theme.LocalCoinRoutineColorsPalette
+import org.bavc.kpm.core.presentation.theme.LocalTobixColorsPalette
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -71,7 +71,7 @@ internal fun MyCoinCard(coin: MyCoinUi, isRefreshing: Boolean, onClick: () -> Un
                                 change,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                 style = MaterialTheme.typography.labelMedium,
-                                color = if (coin.isPositive) LocalCoinRoutineColorsPalette.current.profitGreen else LocalCoinRoutineColorsPalette.current.lossRed,
+                                color = if (coin.isPositive) LocalTobixColorsPalette.current.profitGreen else LocalTobixColorsPalette.current.lossRed,
                             )
                         }
                     }

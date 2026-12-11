@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		F4B1918F4094F1239A59BE69 /* KMP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KMP.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F4B1918F4094F1239A59BE69 /* Tobix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tobix.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -59,7 +59,7 @@
 		5B3DD019B2AB688CD6A25EA2 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F4B1918F4094F1239A59BE69 /* KMP.app */,
+				F4B1918F4094F1239A59BE69 /* Tobix.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -87,7 +87,7 @@
 			packageProductDependencies = (
 			);
 			productName = iosApp;
-			productReference = F4B1918F4094F1239A59BE69 /* KMP.app */;
+			productReference = F4B1918F4094F1239A59BE69 /* Tobix.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -110,6 +110,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				es,
 				Base,
 			);
 			mainGroup = 1FF6DC49406326B257DFDBC5;

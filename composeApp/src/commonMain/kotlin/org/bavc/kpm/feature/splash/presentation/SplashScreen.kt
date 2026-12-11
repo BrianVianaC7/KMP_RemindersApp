@@ -36,7 +36,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import kmp.composeapp.generated.resources.*
+import org.bavc.kpm.resources.*
 import org.bavc.kpm.core.presentation.component.TobixMark
 import org.bavc.kpm.feature.notifications.domain.model.NotificationPermission
 import org.bavc.kpm.feature.notifications.presentation.rememberNotificationPermissionRequest

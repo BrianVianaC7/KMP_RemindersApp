@@ -2,8 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array><string>en</string><string>es</string></array>
+    <key>CFBundleDisplayName</key>
+    <string>Tobix</string>
     <key>NSAlarmKitUsageDescription</key>
-    <string>Tobix usa alarmas para avisarte cuando el análisis de tus monedas está listo.</string>
+    <string>Tobix uses alarms to let you know when your coin analysis is ready.</string>
     <key>BGTaskSchedulerPermittedIdentifiers</key>
     <array><string>org.bavc.kpm.summary-refresh</string></array>
     <key>UIBackgroundModes</key>

@@ -12,17 +12,13 @@ import androidx.room.AutoMigration
 import androidx.room.ConstructedBy
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import org.bavc.kpm.feature.portfolio.data.local.dao.PortfolioDao
-import org.bavc.kpm.feature.portfolio.data.local.dao.UserBalanceDao
-import org.bavc.kpm.feature.portfolio.data.local.entities.PortfolioCoinEntity
-import org.bavc.kpm.feature.portfolio.data.local.entities.UserBalanceEntity
 
 import org.bavc.kpm.feature.summaries.data.local.dao.SummariesDao
 import org.bavc.kpm.feature.summaries.data.local.entities.SummaryEntity
 
 @Database(
-    entities = [PortfolioCoinEntity::class, UserBalanceEntity::class, SummaryEntity::class, SummaryDetailEntity::class, SummaryCoinEntity::class, FollowedCoinEntity::class, SummaryDeliveryEntity::class, SummaryScheduleEntity::class],
-    version = 7,
+    entities = [SummaryEntity::class, SummaryDetailEntity::class, SummaryCoinEntity::class, FollowedCoinEntity::class, SummaryDeliveryEntity::class, SummaryScheduleEntity::class],
+    version = 8,
     autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4), AutoMigration(from = 4, to = 5), AutoMigration(from = 5, to = 6)],
 )
 @ConstructedBy(PortfolioDatabaseCreator::class)
@@ -34,8 +30,4 @@ abstract class PortfolioDatabase : RoomDatabase() {
     abstract fun summaryDetailDao(): SummaryDetailDao
 
     abstract fun summariesDao(): SummariesDao
-
-    abstract fun portfolioDao(): PortfolioDao
-
-    abstract fun userBalanceDao(): UserBalanceDao
 }

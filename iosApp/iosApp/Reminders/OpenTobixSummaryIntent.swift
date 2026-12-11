@@ -4,11 +4,11 @@ import ComposeApp
 import Foundation
 
 struct OpenTobixSummaryIntent: LiveActivityIntent {
-    static let title: LocalizedStringResource = "Ver resumen de Tobix"
+    static let title: LocalizedStringResource = "View Tobix summary"
     static let openAppWhenRun = true
 
-    @Parameter(title: "Resumen") var summaryId: String
-    @Parameter(title: "Alarma") var alarmId: String
+    @Parameter(title: "Summary") var summaryId: String
+    @Parameter(title: "Alarm") var alarmId: String
 
     init() {}
 

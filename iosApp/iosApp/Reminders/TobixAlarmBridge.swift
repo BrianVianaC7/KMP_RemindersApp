@@ -43,7 +43,7 @@ final class TobixAlarmBridge: IosAlarmBridge {
                     completion("ok")
                     return
                 }
-                let openButton = AlarmButton(text: "Ver resumen", textColor: .white, systemImageName: "arrow.up.right")
+                let openButton = AlarmButton(text: "View summary", textColor: .white, systemImageName: "arrow.up.right")
                 let alert: AlarmPresentation.Alert
                 if #available(iOS 26.1, *) {
                     alert = AlarmPresentation.Alert(
@@ -54,7 +54,7 @@ final class TobixAlarmBridge: IosAlarmBridge {
                 } else {
                     alert = AlarmPresentation.Alert(
                         title: LocalizedStringResource(stringLiteral: title),
-                        stopButton: AlarmButton(text: "Detener", textColor: .white, systemImageName: "stop.fill"),
+                        stopButton: AlarmButton(text: "Stop", textColor: .white, systemImageName: "stop.fill"),
                         secondaryButton: openButton,
                         secondaryButtonBehavior: .custom
                     )

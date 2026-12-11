@@ -1,9 +1,9 @@
 package org.bavc.kpm.feature.home.presentation.mapper
 
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.explore_title
-import kmp.composeapp.generated.resources.home_title
-import kmp.composeapp.generated.resources.summaries_title
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.explore_title
+import org.bavc.kpm.resources.home_title
+import org.bavc.kpm.resources.summaries_title
 import org.bavc.kpm.feature.home.domain.model.HomeMenuIcon
 import org.bavc.kpm.feature.home.domain.model.HomeMenuLabel
 import org.bavc.kpm.feature.home.domain.model.HomeMenuModel

@@ -28,7 +28,6 @@ fun NavGraphBuilder.mainGraph(navController: NavHostController) {
         composable<AppRoute.ReminderSettings> {
             ReminderSettingsScreen(
                 onBack = { navController.popBackStack() },
-                onOpenPreview = { navController.navigate(AppRoute.ReminderPreview) { launchSingleTop = true } },
             )
         }
         composable<AppRoute.ReminderPreview> {

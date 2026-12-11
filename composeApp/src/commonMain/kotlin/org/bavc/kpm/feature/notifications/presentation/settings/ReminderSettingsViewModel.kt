@@ -43,7 +43,6 @@ class ReminderSettingsViewModel(
         viewModelScope.launch {
             when (event) {
                 ReminderSettingsEvent.OnBackClick -> _effect.send(ReminderSettingsEffect.Back)
-                ReminderSettingsEvent.OnPreviewClick -> _effect.send(ReminderSettingsEffect.OpenPreview)
                 ReminderSettingsEvent.OnOpenSettingsClick -> _effect.send(ReminderSettingsEffect.OpenPermissionSettings)
                 ReminderSettingsEvent.OnAppResumed -> checkPermission()
                 is ReminderSettingsEvent.OnEnabledChange -> save(state.value.settings.copy(enabled = event.enabled))

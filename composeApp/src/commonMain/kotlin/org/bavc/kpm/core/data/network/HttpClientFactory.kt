@@ -1,6 +1,7 @@
 package org.bavc.kpm.core.data.network
 
 import io.ktor.client.HttpClient
+import org.bavc.kpm.core.data.config.CoinRankingConfig
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.cache.HttpCache
@@ -30,7 +31,7 @@ object HttpClientFactory {
                 headers {
                     append(
                         "x-access-token",
-                        "YOUR_COINRANKING_API_KEY"
+                        CoinRankingConfig.apiKey
                     )
                 }
                 contentType(ContentType.Application.Json)

@@ -1,13 +1,13 @@
 package org.bavc.kpm.core.util
 
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.error_disk_full
-import kmp.composeapp.generated.resources.error_insufficient_balance
-import kmp.composeapp.generated.resources.error_no_internet
-import kmp.composeapp.generated.resources.error_request_timeout
-import kmp.composeapp.generated.resources.error_serialization
-import kmp.composeapp.generated.resources.error_too_many_requests
-import kmp.composeapp.generated.resources.error_unknown
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.error_disk_full
+import org.bavc.kpm.resources.error_insufficient_balance
+import org.bavc.kpm.resources.error_no_internet
+import org.bavc.kpm.resources.error_request_timeout
+import org.bavc.kpm.resources.error_serialization
+import org.bavc.kpm.resources.error_too_many_requests
+import org.bavc.kpm.resources.error_unknown
 import org.bavc.kpm.core.domain.error.DataError
 import org.jetbrains.compose.resources.StringResource
 

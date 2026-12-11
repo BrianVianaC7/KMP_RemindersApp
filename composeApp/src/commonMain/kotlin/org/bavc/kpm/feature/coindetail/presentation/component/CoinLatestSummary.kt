@@ -21,11 +21,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.coin_detail_summary_empty
-import kmp.composeapp.generated.resources.coin_detail_summary_error
-import kmp.composeapp.generated.resources.coin_detail_summary_open
-import kmp.composeapp.generated.resources.coin_detail_summary_title
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.coin_detail_summary_empty
+import org.bavc.kpm.resources.coin_detail_summary_error
+import org.bavc.kpm.resources.coin_detail_summary_open
+import org.bavc.kpm.resources.coin_detail_summary_title
 import org.bavc.kpm.feature.coindetail.presentation.CoinDetailUiState
 import org.bavc.kpm.feature.coindetail.presentation.CoinDetailEvent
 import org.jetbrains.compose.resources.stringResource

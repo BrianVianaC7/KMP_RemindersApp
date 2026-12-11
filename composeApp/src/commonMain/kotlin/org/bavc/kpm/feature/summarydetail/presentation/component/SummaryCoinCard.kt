@@ -20,12 +20,12 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.summary_detail_recent
-import kmp.composeapp.generated.resources.summary_detail_24h
-import kmp.composeapp.generated.resources.summary_detail_scenario
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.summary_detail_recent
+import org.bavc.kpm.resources.summary_detail_24h
+import org.bavc.kpm.resources.summary_detail_scenario
 import org.bavc.kpm.feature.summarydetail.presentation.SummaryCoinUi
-import org.bavc.kpm.theme.LocalCoinRoutineColorsPalette
+import org.bavc.kpm.core.presentation.theme.LocalTobixColorsPalette
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -75,13 +75,13 @@ private fun MovementValue(label: String, value: String, positive: Boolean, modif
                 Icon(
                     imageVector = if (positive) Icons.AutoMirrored.Outlined.TrendingUp else Icons.AutoMirrored.Outlined.TrendingDown,
                     contentDescription = null,
-                    tint = if (positive) LocalCoinRoutineColorsPalette.current.profitGreen else LocalCoinRoutineColorsPalette.current.lossRed,
+                    tint = if (positive) LocalTobixColorsPalette.current.profitGreen else LocalTobixColorsPalette.current.lossRed,
                     modifier = Modifier.size(20.dp),
                 )
                 Text(
                     value,
                     style = MaterialTheme.typography.titleMedium,
-                    color = if (positive) LocalCoinRoutineColorsPalette.current.profitGreen else LocalCoinRoutineColorsPalette.current.lossRed,
+                    color = if (positive) LocalTobixColorsPalette.current.profitGreen else LocalTobixColorsPalette.current.lossRed,
                 )
             }
         }

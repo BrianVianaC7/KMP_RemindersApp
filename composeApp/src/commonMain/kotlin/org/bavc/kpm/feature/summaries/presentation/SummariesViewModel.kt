@@ -15,9 +15,9 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.summaries_load_error
-import kmp.composeapp.generated.resources.summaries_refreshed
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.summaries_load_error
+import org.bavc.kpm.resources.summaries_refreshed
 import org.bavc.kpm.feature.summaries.domain.usecase.GetSummariesUseCase
 import org.bavc.kpm.feature.summaries.domain.usecase.RefreshSummariesUseCase
 import org.bavc.kpm.feature.summaries.presentation.mapper.toUi

@@ -30,10 +30,33 @@ val generateGeminiConfig by tasks.registering {
     }
 }
 
+val coinRankingConfigDirectory = layout.buildDirectory.dir("generated/coinRankingConfig/kotlin")
+val generateCoinRankingConfig by tasks.registering {
+    val outputDirectory = coinRankingConfigDirectory
+    val localConfigFile = rootProject.layout.projectDirectory.file("local.properties")
+    val environmentKey = providers.environmentVariable("COINRANKING_API_KEY")
+    outputs.dir(coinRankingConfigDirectory)
+    outputs.upToDateWhen { false }
+    doLast {
+        val properties = Properties()
+        if (localConfigFile.asFile.exists()) localConfigFile.asFile.inputStream().use(properties::load)
+        val apiKey = (environmentKey.orNull ?: properties.getProperty("COINRANKING_API_KEY", "")).trim()
+        val encodedKey = apiKey.map { "\\u" + it.code.toString(16).padStart(4, '0') }.joinToString("")
+        val output = outputDirectory.get().file("org/bavc/kpm/core/data/config/CoinRankingConfig.kt").asFile
+        output.parentFile.mkdirs()
+        output.writeText("package org.bavc.kpm.core.data.config\n\ninternal object CoinRankingConfig { val apiKey: String = \"$encodedKey\" }\n")
+    }
+}
+
 tasks.configureEach {
     if (name.startsWith("compile") && name.contains("Kotlin") || name.startsWith("ksp")) {
         dependsOn(generateGeminiConfig)
+        dependsOn(generateCoinRankingConfig)
     }
+}
+
+compose.resources {
+    packageOfResClass = "org.bavc.kpm.resources"
 }
 
 kotlin {
@@ -54,7 +77,10 @@ kotlin {
     }
     
     sourceSets {
-        commonMain { kotlin.srcDir(geminiConfigDirectory) }
+        commonMain {
+            kotlin.srcDir(geminiConfigDirectory)
+            kotlin.srcDir(coinRankingConfigDirectory)
+        }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)

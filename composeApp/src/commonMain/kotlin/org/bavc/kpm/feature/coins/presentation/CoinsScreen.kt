@@ -1,6 +1,5 @@
 package org.bavc.kpm.feature.coins.presentation
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +26,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.remember
 import org.jetbrains.compose.resources.getString
-import kmp.composeapp.generated.resources.explore_refresh
+import org.bavc.kpm.resources.explore_refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -41,24 +40,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.explore_currency
-import kmp.composeapp.generated.resources.explore_empty
-import kmp.composeapp.generated.resources.explore_error_title
-import kmp.composeapp.generated.resources.explore_loading
-import kmp.composeapp.generated.resources.explore_period
-import kmp.composeapp.generated.resources.explore_subtitle
-import kmp.composeapp.generated.resources.explore_title
-import kmp.composeapp.generated.resources.tobix_name
-import org.bavc.kpm.theme.LocalCoinRoutineColorsPalette
-import org.bavc.kpm.theme.TobixTheme
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.explore_currency
+import org.bavc.kpm.resources.explore_empty
+import org.bavc.kpm.resources.explore_error_title
+import org.bavc.kpm.resources.explore_loading
+import org.bavc.kpm.resources.explore_period
+import org.bavc.kpm.resources.explore_subtitle
+import org.bavc.kpm.resources.explore_title
+import org.bavc.kpm.core.presentation.component.TobixScreenHeader
+import org.bavc.kpm.core.presentation.theme.LocalTobixColorsPalette
+import org.bavc.kpm.core.presentation.theme.TobixTheme
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
@@ -159,45 +157,18 @@ fun CoinsListContent(
 
 @Composable
 private fun ExploreHeader(isRefreshing: Boolean, onRefresh: () -> Unit) {
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        val brandColor = MaterialTheme.colorScheme.primary
-        Canvas(modifier = Modifier.size(26.dp)) {
-            val star = Path().apply {
-                moveTo(size.width / 2, 0f)
-                quadraticTo(size.width * .57f, size.height * .43f, size.width, size.height / 2)
-                quadraticTo(size.width * .57f, size.height * .57f, size.width / 2, size.height)
-                quadraticTo(size.width * .43f, size.height * .57f, 0f, size.height / 2)
-                quadraticTo(size.width * .43f, size.height * .43f, size.width / 2, 0f)
-                close()
+    TobixScreenHeader(
+        title = stringResource(Res.string.explore_title),
+        subtitle = stringResource(Res.string.explore_subtitle),
+        actions = {
+            IconButton(enabled = !isRefreshing, onClick = onRefresh) {
+                if (isRefreshing) {
+                    CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
+                } else {
+                    Icon(Icons.Outlined.Refresh, contentDescription = stringResource(Res.string.explore_refresh))
+                }
             }
-            drawPath(star, brandColor)
-        }
-        Spacer(Modifier.width(8.dp))
-        Text(
-            text = stringResource(Res.string.tobix_name),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.primary,
-        )
-        Spacer(Modifier.weight(1f))
-        IconButton(enabled = !isRefreshing, onClick = onRefresh) {
-            if (isRefreshing) {
-                CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
-            } else {
-                Icon(Icons.Outlined.Refresh, contentDescription = stringResource(Res.string.explore_refresh))
-            }
-        }
-    }
-    Spacer(Modifier.height(28.dp))
-    Text(
-        text = stringResource(Res.string.explore_title),
-        style = MaterialTheme.typography.headlineLarge,
-        color = MaterialTheme.colorScheme.onBackground,
-    )
-    Spacer(Modifier.height(6.dp))
-    Text(
-        text = stringResource(Res.string.explore_subtitle),
-        style = MaterialTheme.typography.bodyLarge,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        },
     )
 }
 
@@ -216,7 +187,7 @@ fun CoinsList(
         item(key = "explore-header") {
             Column {
                 ExploreHeader(isRefreshing = isRefreshing, onRefresh = onRefresh)
-                Spacer(Modifier.height(28.dp))
+                Spacer(Modifier.height(16.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -315,8 +286,8 @@ fun CoinListItem(
                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = if (coin.isPositive) LocalCoinRoutineColorsPalette.current.profitGreen
-                        else LocalCoinRoutineColorsPalette.current.lossRed,
+                        color = if (coin.isPositive) LocalTobixColorsPalette.current.profitGreen
+                        else LocalTobixColorsPalette.current.lossRed,
                     )
                 }
             }

@@ -15,7 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
-import kmp.composeapp.generated.resources.reminder_settings_open
+import org.bavc.kpm.resources.reminder_settings_open
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
@@ -31,14 +31,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.home_subtitle
-import kmp.composeapp.generated.resources.home_title
-import kmp.composeapp.generated.resources.my_coins_count
-import kmp.composeapp.generated.resources.my_coins_error
-import kmp.composeapp.generated.resources.my_coins_partial_error
-import kmp.composeapp.generated.resources.my_coins_prices
-import kmp.composeapp.generated.resources.my_coins_retry
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.home_subtitle
+import org.bavc.kpm.resources.home_title
+import org.bavc.kpm.resources.my_coins_count
+import org.bavc.kpm.resources.my_coins_error
+import org.bavc.kpm.resources.my_coins_partial_error
+import org.bavc.kpm.resources.my_coins_prices
+import org.bavc.kpm.resources.my_coins_retry
 import org.bavc.kpm.core.presentation.component.TobixScreenHeader
 import org.bavc.kpm.feature.mycoins.presentation.component.MyCoinCard
 import org.bavc.kpm.feature.mycoins.presentation.component.MyCoinsEmptyState
@@ -77,16 +77,15 @@ fun MyCoinsContent(state: MyCoinsUiState, onEvent: (MyCoinsEvent) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item(key = "header") {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-                    TobixScreenHeader(
-                        title = stringResource(Res.string.home_title),
-                        subtitle = stringResource(Res.string.home_subtitle),
-                        modifier = Modifier.weight(1f),
-                    )
-                    IconButton(onClick = { onEvent(MyCoinsEvent.OnReminderSettingsClick) }) {
-                        Icon(Icons.Outlined.Settings, stringResource(Res.string.reminder_settings_open))
-                    }
-                }
+                TobixScreenHeader(
+                    title = stringResource(Res.string.home_title),
+                    subtitle = stringResource(Res.string.home_subtitle),
+                    actions = {
+                        IconButton(onClick = { onEvent(MyCoinsEvent.OnReminderSettingsClick) }) {
+                            Icon(Icons.Outlined.Settings, stringResource(Res.string.reminder_settings_open))
+                        }
+                    },
+                )
             }
             item(key = "counter") {
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

@@ -20,11 +20,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.coin_detail_period
-import kmp.composeapp.generated.resources.coin_detail_price
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.coin_detail_period
+import org.bavc.kpm.resources.coin_detail_price
 import org.bavc.kpm.feature.coindetail.presentation.CoinDetailUi
-import org.bavc.kpm.theme.LocalCoinRoutineColorsPalette
+import org.bavc.kpm.core.presentation.theme.LocalTobixColorsPalette
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -50,7 +50,7 @@ internal fun CoinPriceHeader(coin: CoinDetailUi) {
             Text(stringResource(Res.string.coin_detail_price), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(coin.price, style = MaterialTheme.typography.headlineLarge)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                val changeColor = if (coin.isPositive) LocalCoinRoutineColorsPalette.current.profitGreen else LocalCoinRoutineColorsPalette.current.lossRed
+                val changeColor = if (coin.isPositive) LocalTobixColorsPalette.current.profitGreen else LocalTobixColorsPalette.current.lossRed
                 Icon(
                     imageVector = if (coin.isPositive) Icons.AutoMirrored.Outlined.TrendingUp else Icons.AutoMirrored.Outlined.TrendingDown,
                     contentDescription = null,

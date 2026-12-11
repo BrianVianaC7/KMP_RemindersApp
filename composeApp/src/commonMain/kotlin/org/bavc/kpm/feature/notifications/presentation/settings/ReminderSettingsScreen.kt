@@ -7,7 +7,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Alarm
-import androidx.compose.material.icons.outlined.Preview
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -18,7 +17,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import kmp.composeapp.generated.resources.*
+import org.bavc.kpm.resources.*
 import org.bavc.kpm.feature.splash.presentation.rememberNotificationSettingsOpener
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -26,12 +25,10 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun ReminderSettingsScreen(
     onBack: () -> Unit,
-    onOpenPreview: () -> Unit,
     viewModel: ReminderSettingsViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val currentBack by rememberUpdatedState(onBack)
-    val currentPreview by rememberUpdatedState(onOpenPreview)
     val currentPermissionSettings by rememberUpdatedState(rememberNotificationSettingsOpener())
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
@@ -42,7 +39,6 @@ fun ReminderSettingsScreen(
             viewModel.effect.collect { effect ->
                 when (effect) {
                     ReminderSettingsEffect.Back -> currentBack()
-                    ReminderSettingsEffect.OpenPreview -> currentPreview()
                     ReminderSettingsEffect.OpenPermissionSettings -> currentPermissionSettings()
                 }
             }
@@ -114,15 +110,6 @@ fun ReminderSettingsContent(state: ReminderSettingsUiState, onEvent: (ReminderSe
                         }
                     }
                     Text(stringResource(Res.string.reminder_settings_frequency_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-            Surface(color = MaterialTheme.colorScheme.tertiaryContainer, shape = MaterialTheme.shapes.extraLarge) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Icon(Icons.Outlined.Preview, contentDescription = null, tint = MaterialTheme.colorScheme.onTertiaryContainer)
-                    Text(stringResource(Res.string.reminder_preview_description), style = MaterialTheme.typography.bodyMedium)
-                    OutlinedButton(onClick = { onEvent(ReminderSettingsEvent.OnPreviewClick) }, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(Res.string.reminder_preview_button))
-                    }
                 }
             }
         }

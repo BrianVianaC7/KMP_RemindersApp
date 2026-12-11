@@ -1,9 +1,9 @@
 package org.bavc.kpm.feature.notifications.data.impl
 
 import kotlin.time.Clock
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.notification_summary_title
-import kmp.composeapp.generated.resources.notification_summary_body
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.notification_summary_title
+import org.bavc.kpm.resources.notification_summary_body
 import org.jetbrains.compose.resources.getString
 import org.bavc.kpm.core.domain.model.Coin
 import org.bavc.kpm.feature.notifications.data.source.SummaryPreparationDataSource

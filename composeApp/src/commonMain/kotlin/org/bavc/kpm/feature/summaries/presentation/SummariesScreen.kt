@@ -14,7 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import kmp.composeapp.generated.resources.summaries_refresh
+import org.bavc.kpm.resources.summaries_refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -32,11 +32,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.summaries_title
-import kmp.composeapp.generated.resources.summaries_subtitle
-import kmp.composeapp.generated.resources.summaries_saved
-import kmp.composeapp.generated.resources.summaries_previous
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.summaries_title
+import org.bavc.kpm.resources.summaries_subtitle
+import org.bavc.kpm.resources.summaries_saved
+import org.bavc.kpm.resources.summaries_previous
 import org.bavc.kpm.core.presentation.component.TobixScreenHeader
 import org.bavc.kpm.feature.summaries.presentation.component.SummaryCard
 import org.bavc.kpm.feature.summaries.presentation.component.SummariesEmptyState

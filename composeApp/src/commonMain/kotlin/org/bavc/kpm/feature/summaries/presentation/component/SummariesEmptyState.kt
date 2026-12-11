@@ -14,9 +14,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.summaries_empty_title
-import kmp.composeapp.generated.resources.summaries_empty_description
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.summaries_empty_title
+import org.bavc.kpm.resources.summaries_empty_description
 import org.jetbrains.compose.resources.stringResource
 
 

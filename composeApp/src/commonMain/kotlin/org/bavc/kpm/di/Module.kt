@@ -12,7 +12,6 @@ import org.bavc.kpm.feature.summaries.di.summariesModule
 import org.bavc.kpm.feature.summarydetail.di.summaryDetailModule
 import org.bavc.kpm.core.data.database.di.roomModule
 import org.bavc.kpm.core.data.network.di.networkModule
-import org.bavc.kpm.feature.portfolio.di.portfolioModule
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
 import org.koin.dsl.KoinAppDeclaration
@@ -31,28 +30,18 @@ fun initKoin(config: KoinAppDeclaration? = null) =
 expect val platformModule: Module
 
 val sharedModule = module {
-
-    // core
-    includes(networkModule)
-    includes(analysisModule)
-
-    // portfolio
-    includes(roomModule)
-
-    includes(portfolioModule)
-
-    // coins list
-    includes(coinsModule)
-    includes(coinDetailModule)
-    includes(followedCoinsModule)
-
-    // Home
-    includes(splashModule)
-    includes(homeModule)
-    includes(notificationsModule)
-    includes(myCoinsModule)
-
-    // summary
-    includes(summariesModule)
-    includes(summaryDetailModule)
+    includes(
+        networkModule,
+        roomModule,
+        splashModule,
+        homeModule,
+        coinsModule,
+        coinDetailModule,
+        followedCoinsModule,
+        myCoinsModule,
+        summariesModule,
+        summaryDetailModule,
+        analysisModule,
+        notificationsModule,
+    )
 }

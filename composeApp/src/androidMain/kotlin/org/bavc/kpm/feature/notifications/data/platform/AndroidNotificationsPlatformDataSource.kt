@@ -13,10 +13,10 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import java.util.concurrent.TimeUnit
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.reminder_channel
-import kmp.composeapp.generated.resources.reminder_open
-import kmp.composeapp.generated.resources.reminder_stop
+import org.bavc.kpm.resources.Res
+import org.bavc.kpm.resources.reminder_channel
+import org.bavc.kpm.resources.reminder_open
+import org.bavc.kpm.resources.reminder_stop
 import org.jetbrains.compose.resources.getString
 import org.bavc.kpm.MainActivity
 import org.bavc.kpm.feature.notifications.domain.model.NotificationPermission
