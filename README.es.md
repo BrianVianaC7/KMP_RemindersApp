@@ -14,6 +14,11 @@ Proyecto de práctica, sin registro de usuario ni backend propio. Los datos de m
 
 <!-- Pega aquí, en su propia línea, la URL del video alojado en GitHub. -->
 
+https://github.com/user-attachments/assets/df4308c8-20e1-48a5-82c2-0ae167f5c85d
+
+
+
+
 ## Funcionalidades
 
 | Sección | Qué puedes hacer |
